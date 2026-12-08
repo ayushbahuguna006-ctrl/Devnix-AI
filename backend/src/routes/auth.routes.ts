@@ -1,6 +1,9 @@
 
 import { Router } from "express";
 import { randomBytes } from "crypto";
+import { prisma } from "@/lib/prisma";
+import dotenv from "dotenv";
+
 
 const router = Router();
 
@@ -92,8 +95,37 @@ router.get("/github/callback", async (req, res) => {
   }
 
   const githubUser = await profileResponse.json();
+  
 
-  res.json(githubUser);
+
+const user = await prisma.user.upsert({
+  where: {
+    email: githubUser.email,
+  },
+  update: {},
+  create: {
+    name: githubUser.name || githubUser.login,
+    email: githubUser.email,
+    image: githubUser.avatar_url,
+  },
+});
+
+await prisma.account.upsert({
+  where: {
+    provider_providerAccountId: {
+      provider: "github",
+      providerAccountId: String(githubUser.id),
+    },
+  },
+  update: {},
+  create: {
+    userId: user.id,
+    type: "oauth",
+    provider: "github",
+    providerAccountId: String(githubUser.id),
+    access_token: data.access_token,
+  },
+});
   
   
 });
