@@ -5,14 +5,7 @@ import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.routes";
 dotenv.config();
-console.log(
-  "GitHub Client ID loaded:",
-  Boolean(process.env.GITHUB_CLIENT_ID)
-);
-console.log(
-  "Database URL loaded:",
-  Boolean(process.env.DATABASE_URL)
-);
+
 
 const app = express();
 
