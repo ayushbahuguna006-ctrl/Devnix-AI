@@ -7,12 +7,13 @@ import authRoutes from "./routes/auth.routes";
 dotenv.config();
 
 
+
 const app = express();
 
 const PORT = process.env.PORT || 5000;
 
 
-app.use(
+app.use(    //resolving cors isssue
   cors({
     origin: "http://localhost:3000",
     credentials: true,
